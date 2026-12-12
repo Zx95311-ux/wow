@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真空管與類比音色｜黑膠唱片與類比音律</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tube-stage {
+      background: radial-gradient(circle at 50% 40%, #2d180e 0%, #110d0b 80%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .tube-glow {
+      transition: opacity 0.3s ease;
+    }
+    .eq-bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      height: 72px;
+      margin-top: 24px;
+    }
+    .eq-bar {
+      width: 8px;
+      background: linear-gradient(to top, var(--amber), var(--gold));
+      border-radius: 4px;
+      height: 20%;
+      transition: height 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-disc" aria-hidden="true"></span>
+      <span class="brand-text">黑膠與類比音律</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="">首頁總覽</a></li>
+      <li><a href="groove.html" class="">微米音軌</a></li>
+      <li><a href="tube.html" class="active">真空管音色</a></li>
+      <li><a href="lounge.html" class="">聆聽室唱片牆</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" id="soundToggle">🔇 開啟類比音效</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main class="page-main">
+    <section class="container">
+      <span class="section-badge">CHAPTER 02 • VACUUM TUBE WARMTH</span>
+      <h1 class="hero-title">真空管與<span>類比音色</span></h1>
+      <p class="lead-text">
+        黑膠唱頭輸出的電壓僅有數毫伏特（mV），必須經過「唱頭放大器」與「真空管擴大機」層層放大。真空管特有的偶次諧波失真，正是賦予人聲與弦樂「空氣感與奶油般溫潤厚度」的靈魂所在。
+      </p>
+
+      <div class="tube-stage">
+        <h2 class="section-title" style="margin-bottom:8px;">互動真空管暖機測試台</h2>
+        <p style="color:var(--cream-muted); font-size:0.95rem; margin-bottom:20px;">
+          調整下方「燈絲偏壓溫度」滑桿，觀察三極真空管燈絲點亮與金色音波頻譜的變化：
+        </p>
+
+        <svg viewBox="0 0 540 230" width="100%" style="max-width:540px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三顆發光真空管向量插畫">
+          <defs>
+            <radialGradient id="filamentGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffaa33" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#d95b16" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#d95b16" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="40" y="185" width="460" height="28" rx="8" fill="#29221c" stroke="#e5b84b" stroke-width="1.5"/>
+          <g transform="translate(130, 25)">
+            <circle cx="0" cy="95" r="56" fill="url(#filamentGlow)" class="tube-glow"/>
+            <rect x="-28" y="15" width="56" height="145" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(243,234,216,0.45)" stroke-width="2"/>
+            <rect x="-12" y="55" width="24" height="75" fill="#3a332d" stroke="#8c7a6b"/>
+            <line x1="0" y1="45" x2="0" y2="140" stroke="#ff9d2e" stroke-width="4" class="tube-glow"/>
+          </g>
+          <g transform="translate(270, 15)">
+            <circle cx="0" cy="100" r="65" fill="url(#filamentGlow)" class="tube-glow"/>
+            <rect x="-32" y="10" width="64" height="160" rx="32" fill="rgba(255,255,255,0.07)" stroke="rgba(243,234,216,0.55)" stroke-width="2"/>
+            <rect x="-14" y="55" width="28" height="82" fill="#3a332d" stroke="#8c7a6b"/>
+            <line x1="0" y1="45" x2="0" y2="148" stroke="#ff9d2e" stroke-width="5" class="tube-glow"/>
+          </g>
+          <g transform="translate(410, 25)">
+            <circle cx="0" cy="95" r="56" fill="url(#filamentGlow)" class="tube-glow"/>
+            <rect x="-28" y="15" width="56" height="145" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(243,234,216,0.45)" stroke-width="2"/>
+            <rect x="-12" y="55" width="24" height="75" fill="#3a332d" stroke="#8c7a6b"/>
+            <line x1="0" y1="45" x2="0" y2="140" stroke="#ff9d2e" stroke-width="4" class="tube-glow"/>
+          </g>
+        </svg>
+
+        <div style="max-width:420px; margin:16px auto 0;">
+          <label for="tubeHeat" style="color:var(--gold); font-weight:700; display:block; margin-bottom:8px;">
+            真空管燈絲工作溫度：<span id="heatLabel">80%</span>
+          </label>
+          <input type="range" id="tubeHeat" min="15" max="100" value="80" style="width:100%; accent-color:var(--amber);" />
+        </div>
+
+        <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
+      </div>
+
+      <h2 class="section-title">類比連續波形 vs. 數位離散取樣</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-number">ANALOG</div>
+          <h3>黑膠類比訊號：完整連續的聲波曲線</h3>
+          <p>
+            聲音在空氣中原本就是連續不斷的壓力波。黑膠唱片的刻紋直接保留了這條平滑曲線，沒有經過切片取樣，因此在泛音延伸與空間殘響上顯得自然流暢、耐聽不刺耳。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-number">DIGITAL</div>
+          <h3>數位音訊：高頻率切片與量化重建</h3>
+          <p>
+            CD 或串流音樂每秒將聲波切割 44,100 次以上並記錄為數值。數位系統具備極低底噪與高便利性，但早期的數位濾波容易削去極高頻泛音，聽感上較為冷靜銳利。
+          </p>
+        </div>
+      </div>
+
+      <div class="page-nav-footer">
+        <a href="groove.html" class="btn-outline">← 上一章：微米音軌構造</a>
+        <a href="lounge.html" class="btn-primary">下一章：深夜聆聽室與唱片牆 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">首頁總覽</a>
+    <a href="groove.html">第一章：微米音軌構造</a>
+    <a href="tube.html">第二章：真空管與類比訊號</a>
+    <a href="lounge.html">第三章：深夜聆聽室與收藏</a>
+  </div>
+  <p>黑膠唱片與類比音律數位知識館 ｜ 支援跨裝置響應式瀏覽 (RWD) 與互動 SVG 動畫</p>
+</footer>
+
+  <script src="analog-audio.js"></script>
+  <script>
+    const heatSlider = document.getElementById("tubeHeat");
+    const heatLabel = document.getElementById("heatLabel");
+    const glows = document.querySelectorAll(".tube-glow");
+    const eqBarsContainer = document.getElementById("eqBars");
+
+    const bars = [];
+    for (let i = 0; i < 24; i++) {
+      const bar = document.createElement("div");
+      bar.className = "eq-bar";
+      eqBarsContainer.appendChild(bar);
+      bars.push(bar);
+    }
+
+    function updateTubeState() {
+      const val = Number(heatSlider.value);
+      heatLabel.textContent = `${val}%`;
+      glows.forEach(el => el.style.opacity = (val / 100).toFixed(2));
+    }
+
+    heatSlider.addEventListener("input", updateTubeState);
+    updateTubeState();
+
+    setInterval(() => {
+      const intensity = Number(heatSlider.value) / 100;
+      bars.forEach((bar, idx) => {
+        const wave = Math.abs(Math.sin(Date.now() / 260 + idx * 0.45));
+        const h = Math.max(12, Math.round((20 + wave * 75) * intensity));
+        bar.style.height = `${h}%`;
+      });
+    }, 140);
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微米音軌與物理構造｜黑膠唱片與類比音律</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .microscope-box {
+      background: radial-gradient(circle at center, #1c2536 0%, #0d1117 100%);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .slider-control {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slider-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-disc" aria-hidden="true"></span>
+      <span class="brand-text">黑膠與類比音律</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="">首頁總覽</a></li>
+      <li><a href="groove.html" class="active">微米音軌</a></li>
+      <li><a href="tube.html" class="">真空管音色</a></li>
+      <li><a href="lounge.html" class="">聆聽室唱片牆</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" id="soundToggle">🔇 開啟類比音效</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main class="page-main">
+    <section class="container">
+      <span class="section-badge">CHAPTER 01 • PHYSICAL GROOVES</span>
+      <h1 class="hero-title">微米音軌與<span>物理構造</span></h1>
+      <p class="lead-text">
+        一張 12 吋黑膠唱片的單面音軌展開後長達約 500 公尺。聲音並不是以 0 與 1 的數位編碼儲存，而是直接透過精密切削刀頭，在聚氯乙烯（PVC）表面刻出連續起伏的立體物理凹槽。
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 56px;">
+        <div class="microscope-box">
+          <div style="display:flex; justify-content:space-between; color:var(--gold); font-size:0.85rem; margin-bottom:8px;">
+            <span>500× 顯微鏡視角：45°/45° 立體聲 V 型音槽</span>
+            <span id="needlePosText">針尖位置：50%</span>
+          </div>
+          <svg id="grooveSvg" viewBox="0 0 500 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微米音軌與鑽石唱針互動圖">
+            <g stroke="rgba(229,184,75,0.12)" stroke-width="1">
+              <line x1="0" y1="70" x2="500" y2="70"/>
+              <line x1="0" y1="140" x2="500" y2="140"/>
+              <line x1="0" y1="210" x2="500" y2="210"/>
+              <line x1="125" y1="0" x2="125" y2="280"/>
+              <line x1="250" y1="0" x2="250" y2="280"/>
+              <line x1="375" y1="0" x2="375" y2="280"/>
+            </g>
+            <path id="waveLeft" d="M 0 180 Q 60 130, 125 180 T 250 180 T 375 180 T 500 180" fill="none" stroke="#f3a858" stroke-width="3.5"/>
+            <path id="waveRight" d="M 0 215 Q 60 255, 125 215 T 250 215 T 375 215 T 500 215" fill="none" stroke="#58b4f3" stroke-width="3.5"/>
+            <g id="stylusGroup" transform="translate(250, 0)">
+              <line x1="0" y1="15" x2="0" y2="135" stroke="#d1d5db" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="-14,135 14,135 0,182" fill="#e5b84b" stroke="#ffffff" stroke-width="1.5"/>
+              <circle cx="0" cy="182" r="5" fill="#ff5e3a"/>
+            </g>
+          </svg>
+          <div class="slider-control">
+            <label for="grooveSlider" style="font-size:0.9rem; color:var(--cream);">
+              拖曳滑桿模擬鑽石唱針沿著音軌滑行（也可上下捲動頁面觀察連動）：
+            </label>
+            <input type="range" id="grooveSlider" min="10" max="90" value="50" />
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">為什麼一條凹槽能發出立體聲？</h2>
+          <p style="color:var(--cream-muted); margin-bottom:16px;">
+            1957 年確立的 <strong>45°/45° 立體聲刻錄標準</strong>，讓 V 型音軌的左側壁負責記錄左聲道訊號，右側壁負責記錄右聲道訊號。
+          </p>
+          <p style="color:var(--cream-muted); margin-bottom:24px;">
+            當橢圓形或柴田（Shibata）針尖的鑽石唱針貼合凹槽滑行時，會同時產生左右水平與上下垂直的複合微震動，經由針桿傳導至唱頭內的磁鐵與線圈，透過電磁感應轉化為連續的類比電訊號。
+          </p>
+          <div class="card" style="padding:20px;">
+            <strong style="color:var(--gold); display:block; margin-bottom:6px;">💡 聲學冷知識：RIAA 等化曲線</strong>
+            <span style="font-size:0.92rem; color:var(--cream-muted);">
+              為了避免低頻震動振幅過大導致相鄰音軌互相撞穿，刻片時會先大幅衰減低頻並增強高頻；播放時再透過唱頭放大器（Phono Stage）精準還原平衡音色。
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">常見黑膠唱片規格一覽</h2>
+      <div style="overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>規格類型</th>
+              <th>轉速 (RPM)</th>
+              <th>直徑尺寸</th>
+              <th>單面最長播放時間</th>
+              <th>主要用途與特色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LP 密紋專輯唱片</strong></td>
+              <td>33⅓ RPM</td>
+              <td>12 吋 (30 cm)</td>
+              <td>約 20 ~ 25 分鐘</td>
+              <td>最常見的完整專輯格式，兼顧音質與收錄長度。</td>
+            </tr>
+            <tr>
+              <td><strong>EP / 12 吋單曲</strong></td>
+              <td>45 RPM</td>
+              <td>12 吋 (30 cm)</td>
+              <td>約 10 ~ 15 分鐘</td>
+              <td>高轉速帶來更寬廣的動態範圍與高頻細節，發燒友最愛。</td>
+            </tr>
+            <tr>
+              <td><strong>7 吋單曲唱片</strong></td>
+              <td>45 RPM</td>
+              <td>7 吋 (17.5 cm)</td>
+              <td>約 4 ~ 5 分鐘</td>
+              <td>早期點唱機與流行單曲主流格式，中央常有大圓孔。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-nav-footer">
+        <a href="index.html" class="btn-outline">← 返回首頁總覽</a>
+        <a href="tube.html" class="btn-primary">下一章：真空管與類比音色 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">首頁總覽</a>
+    <a href="groove.html">第一章：微米音軌構造</a>
+    <a href="tube.html">第二章：真空管與類比訊號</a>
+    <a href="lounge.html">第三章：深夜聆聽室與收藏</a>
+  </div>
+  <p>黑膠唱片與類比音律數位知識館 ｜ 支援跨裝置響應式瀏覽 (RWD) 與互動 SVG 動畫</p>
+</footer>
+
+  <script src="analog-audio.js"></script>
+  <script>
+    const slider = document.getElementById("grooveSlider");
+    const stylusGroup = document.getElementById("stylusGroup");
+    const needlePosText = document.getElementById("needlePosText");
+
+    function updateNeedle(percent) {
+      const x = (percent / 100) * 500;
+      const yOffset = Math.sin((percent / 100) * Math.PI * 4) * 14;
+      stylusGroup.setAttribute("transform", `translate(${x.toFixed(1)}, ${yOffset.toFixed(1)})`);
+      needlePosText.textContent = `針尖位置：${Math.round(percent)}%`;
+    }
+
+    slider.addEventListener("input", (e) => updateNeedle(e.target.value));
+    window.addEventListener("scroll", () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0) {
+        const pct = 15 + (window.scrollY / maxScroll) * 70;
+        slider.value = pct;
+        updateNeedle(pct);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

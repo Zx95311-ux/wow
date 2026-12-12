@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深夜聆聽室與唱片牆｜黑膠唱片與類比音律</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .player-console {
+      background: linear-gradient(145deg, #2b1e15 0%, #17120e 100%);
+      border: 1px solid var(--gold);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .album-card {
+      cursor: pointer;
+    }
+    .album-card.selected {
+      border-color: var(--gold);
+      background: rgba(217, 119, 36, 0.16);
+    }
+    .album-cover-art {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.45);
+    }
+    .album-cover-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .album-card:hover .album-cover-art svg {
+      transform: scale(1.05);
+    }
+    #discPlatter {
+      transform-origin: 170px 180px;
+      animation: spinSlow 6s linear infinite;
+      animation-play-state: paused;
+    }
+    #discPlatter.spinning {
+      animation-play-state: running;
+    }
+    #tonearm {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-disc" aria-hidden="true"></span>
+      <span class="brand-text">黑膠與類比音律</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="">首頁總覽</a></li>
+      <li><a href="groove.html" class="">微米音軌</a></li>
+      <li><a href="tube.html" class="">真空管音色</a></li>
+      <li><a href="lounge.html" class="active">聆聽室唱片牆</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" id="soundToggle">🔇 開啟類比音效</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main class="page-main">
+    <section class="container">
+      <span class="section-badge">CHAPTER 03 • LISTENING RITUAL</span>
+      <h1 class="hero-title">深夜聆聽室與<span>唱片牆</span></h1>
+      <p class="lead-text">
+        在串流演算法隨時推送新歌的時代，黑膠讓人重新找回「專注聆聽一整張專輯」的儀式感。點擊下方收藏櫃中的經典唱片，切換唱盤曲目與氛圍介紹。
+      </p>
+
+      <!-- 互動黑膠唱盤播放台 -->
+      <div class="player-console grid-2">
+        <div style="display:flex; justify-content:center;">
+          <svg id="turntableSvg" viewBox="0 0 360 360" width="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="互動黑膠唱盤">
+            <g id="discPlatter">
+              <circle cx="170" cy="180" r="155" fill="#111" stroke="#44382c" stroke-width="3"/>
+              <circle cx="170" cy="180" r="125" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <circle cx="170" cy="180" r="95" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <!-- 動態切換顏色的中心圓標 -->
+              <circle id="activeLabelCircle" cx="170" cy="180" r="54" fill="#8b261d" stroke="#e5b84b" stroke-width="2"/>
+              <text id="activeLabelText" x="170" y="152" text-anchor="middle" fill="#f3ead8" font-size="8.5" font-weight="bold" letter-spacing="1.4">BLUE NOTE</text>
+              <circle cx="170" cy="180" r="8" fill="#0e0c0a"/>
+            </g>
+            <!-- 金屬 S 型唱臂 -->
+            <g id="tonearm" transform="rotate(0 320 65)">
+              <circle cx="320" cy="65" r="16" fill="#d97724" stroke="#f3ead8" stroke-width="2"/>
+              <path d="M 320 65 Q 315 165, 255 230" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linecap="round"/>
+              <rect x="242" y="222" width="18" height="26" rx="3" transform="rotate(38 250 232)" fill="#e5b84b"/>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <span class="section-badge" id="nowGenre">JAZZ • 1959 CLASSIC</span>
+          <h2 class="section-title" id="nowTitle">Midnight Blue Note（午夜藍調）</h2>
+          <p id="nowDesc" style="color:var(--cream-muted); margin-bottom:24px;">
+            薩克斯風與低音大提琴在深夜錄音室交織出慵懶氣息，暖黃真空管光影下最適合搭配黑膠特有的細微炒豆聲靜靜品飲。
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="playRecordBtn">▶ 啟動音樂與唱盤音效</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三欄胡桃木唱片收藏櫃 -->
+      <h2 class="section-title">精選黑膠收藏牆（點擊切換試聽）</h2>
+      <div class="grid-3">
+        <!-- 1. 紅色主題：Midnight Blue Note -->
+        <article class="card album-card selected" data-album="bluenote" data-label="BLUE NOTE" data-title="Midnight Blue Note（午夜藍調）" data-genre="JAZZ • 1959 CLASSIC" data-color="#8b261d" data-desc="薩克斯風與低音大提琴在深夜錄音室交織出慵懶氣息，暖黃真空管光影下最適合搭配黑膠特有的細微炒豆聲靜靜品飲。">
+          <div class="album-cover-art">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Midnight Blue Note 爵士唱片封面插畫">
+              <defs>
+                <linearGradient id="jazzBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6b1a14"/>
+                  <stop offset="55%" stop-color="#381110"/>
+                  <stop offset="100%" stop-color="#170b0b"/>
+                </linearGradient>
+                <radialGradient id="spotLight" cx="72%" cy="28%" r="65%">
+                  <stop offset="0%" stop-color="#f3a858" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#f3a858" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#jazzBg)"/>
+              <circle cx="230" cy="50" r="115" fill="url(#spotLight)"/>
+              <circle cx="265" cy="95" r="62" fill="#121212" stroke="#e5b84b" stroke-width="1.5"/>
+              <circle cx="265" cy="95" r="44" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <circle cx="265" cy="95" r="22" fill="#9c2b21" stroke="#e5b84b" stroke-width="1"/>
+              <path d="M 30 145 Q 115 95, 200 135" fill="none" stroke="rgba(229,184,75,0.28)" stroke-width="1.5"/>
+              <path d="M 30 155 Q 115 105, 200 145" fill="none" stroke="rgba(229,184,75,0.2)" stroke-width="1.2"/>
+              <path d="M 185 38 C 192 38, 196 46, 193 58 L 184 108 C 181 124, 195 130, 204 118 C 211 108, 205 96, 198 98 L 214 92 L 217 104 C 215 128, 196 142, 179 135 C 166 130, 165 113, 170 95 L 180 48 C 181 42, 176 40, 171 40 Z" fill="#e5b84b"/>
+              <text x="22" y="42" fill="#e5b84b" font-size="10" letter-spacing="3" font-weight="bold">STEREO • LP 1959</text>
+              <text x="22" y="76" fill="#f3ead8" font-family="'Cormorant Garamond', serif" font-size="25" font-weight="bold" letter-spacing="1.5">MIDNIGHT</text>
+              <text x="22" y="102" fill="#f3a858" font-family="'Cormorant Garamond', serif" font-size="23" font-weight="bold" letter-spacing="1.5">BLUE NOTE</text>
+              <line x1="22" y1="115" x2="132" y2="115" stroke="#e5b84b" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Midnight Blue Note</h3>
+          <p>1950 年代經典硬咆勃爵士錄音，動態飽滿、銅管光澤迷人。</p>
+        </article>
+
+        <!-- 2. 藍色主題：Autumn Leaves Trio -->
+        <article class="card album-card" data-album="autumn" data-label="AUTUMN TRIO" data-title="Autumn Leaves Trio（秋葉鋼琴三重奏）" data-genre="ACOUSTIC PIANO • 1964" data-color="#1f4e5f" data-desc="平台鋼琴的木質共鳴與鼓刷輕拂鈸面的細膩空氣感，展現類比母帶無可取代的空間層次與臨場深度。">
+          <div class="album-cover-art">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Autumn Leaves Trio 鋼琴三重奏封面插畫">
+              <defs>
+                <linearGradient id="pianoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#194352"/>
+                  <stop offset="55%" stop-color="#112b36"/>
+                  <stop offset="100%" stop-color="#0b171f"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#pianoBg)"/>
+              <circle cx="255" cy="90" r="88" fill="none" stroke="rgba(136, 201, 224, 0.16)" stroke-width="1.5"/>
+              <circle cx="255" cy="90" r="64" fill="none" stroke="rgba(136, 201, 224, 0.24)" stroke-width="1.5"/>
+              <circle cx="255" cy="90" r="40" fill="none" stroke="rgba(229, 184, 75, 0.35)" stroke-width="1.5"/>
+              <g transform="translate(185, 118)">
+                <rect x="0" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="19" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="38" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="57" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="76" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="95" y="0" width="16" height="52" rx="2" fill="#f3ead8"/>
+                <rect x="12" y="0" width="10" height="31" rx="1.5" fill="#101820"/>
+                <rect x="31" y="0" width="10" height="31" rx="1.5" fill="#101820"/>
+                <rect x="69" y="0" width="10" height="31" rx="1.5" fill="#101820"/>
+                <rect x="88" y="0" width="10" height="31" rx="1.5" fill="#101820"/>
+              </g>
+              <path d="M 245 36 C 258 34, 268 44, 264 56 C 252 58, 242 48, 245 36 Z" fill="#e5b84b" opacity="0.88"/>
+              <path d="M 215 62 C 225 58, 234 65, 231 75 C 221 77, 213 70, 215 62 Z" fill="#d97724" opacity="0.85"/>
+              <text x="22" y="42" fill="#88c9e0" font-size="10" letter-spacing="2.8" font-weight="bold">ACOUSTIC • 1964</text>
+              <text x="22" y="76" fill="#f3ead8" font-family="'Cormorant Garamond', serif" font-size="25" font-weight="bold" letter-spacing="1.2">AUTUMN</text>
+              <text x="22" y="102" fill="#88c9e0" font-family="'Cormorant Garamond', serif" font-size="23" font-weight="bold" letter-spacing="1.2">LEAVES TRIO</text>
+              <line x1="22" y1="115" x2="142" y2="115" stroke="#88c9e0" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Autumn Leaves Trio</h3>
+          <p>純類比單點麥克風同步收音，完整捕捉演奏廳自然殘響。</p>
+        </article>
+
+        <!-- 3. 紫色主題：Tokyo City Pop 1982 -->
+        <article class="card album-card" data-album="citypop" data-label="CITY POP 82" data-title="Tokyo City Pop 1982（都會霓虹夜航）" data-genre="CITY POP • 1982" data-color="#6b3fa0" data-desc="放克貝斯律動搭配清亮電鋼琴與合成器弦樂，重現 1980 年代東京灣岸高速公路的復古浪漫夜色。">
+          <div class="album-cover-art">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tokyo City Pop 1982 復古都會夜色封面插畫">
+              <defs>
+                <linearGradient id="cityBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#532b85"/>
+                  <stop offset="55%" stop-color="#2c174a"/>
+                  <stop offset="100%" stop-color="#140b24"/>
+                </linearGradient>
+                <linearGradient id="neonSun" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffbe55"/>
+                  <stop offset="50%" stop-color="#ff5e7e"/>
+                  <stop offset="100%" stop-color="#9b4dca"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#cityBg)"/>
+              <circle cx="242" cy="88" r="46" fill="url(#neonSun)"/>
+              <rect x="190" y="96" width="104" height="3.5" fill="#2c174a"/>
+              <rect x="190" y="106" width="104" height="4.5" fill="#251340"/>
+              <rect x="190" y="117" width="104" height="6" fill="#1e0f36"/>
+              <path d="M 165 180 L 165 128 L 185 128 L 185 112 L 204 112 L 204 134 L 222 134 L 222 104 L 238 104 L 238 126 L 260 126 L 260 116 L 282 116 L 282 132 L 320 132 L 320 180 Z" fill="#120921"/>
+              <line x1="180" y1="146" x2="305" y2="146" stroke="#ff7eb3" stroke-width="1.5" opacity="0.75"/>
+              <line x1="205" y1="156" x2="290" y2="156" stroke="#7afcff" stroke-width="1.5" opacity="0.65"/>
+              <line x1="220" y1="166" x2="275" y2="166" stroke="#ffbe55" stroke-width="1.2" opacity="0.6"/>
+              <text x="22" y="42" fill="#ff94c2" font-size="10" letter-spacing="2.8" font-weight="bold">45 RPM • TOKYO 1982</text>
+              <text x="22" y="76" fill="#f3ead8" font-family="'Cormorant Garamond', serif" font-size="25" font-weight="bold" letter-spacing="1.5">TOKYO</text>
+              <text x="22" y="102" fill="#ff94c2" font-family="'Cormorant Garamond', serif" font-size="23" font-weight="bold" letter-spacing="1.5">CITY POP 82</text>
+              <line x1="22" y1="115" x2="142" y2="115" stroke="#ff94c2" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Tokyo City Pop 1982</h3>
+          <p>45 轉高音質重刻版，低頻彈性十足、人聲甜美通透。</p>
+        </article>
+      </div>
+
+      <div class="page-nav-footer">
+        <a href="tube.html" class="btn-outline">← 上一章：真空管與類比音色</a>
+        <a href="index.html" class="btn-primary">回到首頁總覽 ⌂</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">首頁總覽</a>
+    <a href="groove.html">第一章：微米音軌構造</a>
+    <a href="tube.html">第二章：真空管與類比訊號</a>
+    <a href="lounge.html">第三章：深夜聆聽室與收藏</a>
+  </div>
+  <p>黑膠唱片與類比音律數位知識館 ｜ 支援跨裝置響應式瀏覽 (RWD) 與互動 SVG 動畫</p>
+</footer>
+
+  <script src="analog-audio.js"></script>
+  <script>
+    const cards = document.querySelectorAll(".album-card");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowGenre = document.getElementById("nowGenre");
+    const nowDesc = document.getElementById("nowDesc");
+    const labelCircle = document.getElementById("activeLabelCircle");
+    const labelText = document.getElementById("activeLabelText");
+    const playRecordBtn = document.getElementById("playRecordBtn");
+    const discPlatter = document.getElementById("discPlatter");
+    const tonearm = document.getElementById("tonearm");
+
+    let selectedAlbumId = "bluenote";
+
+    function syncPlayerVisual(isPlaying) {
+      if (isPlaying) {
+        discPlatter.classList.add("spinning");
+        tonearm.setAttribute("transform", "rotate(18 320 65)");
+        playRecordBtn.textContent = "⏸ 暫停目前唱片曲目";
+      } else {
+        discPlatter.classList.remove("spinning");
+        tonearm.setAttribute("transform", "rotate(0 320 65)");
+        playRecordBtn.textContent = "▶ 啟動音樂與唱盤音效";
+      }
+    }
+
+    // 點擊三張收藏專輯任何一張：立即切換上方介紹、圓標，並直接播放該專輯專屬主旋律音樂！
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        selectedAlbumId = card.dataset.album;
+        nowTitle.textContent = card.dataset.title;
+        nowGenre.textContent = card.dataset.genre;
+        nowDesc.textContent = card.dataset.desc;
+        labelCircle.setAttribute("fill", card.dataset.color);
+        if (labelText) labelText.textContent = card.dataset.label;
+
+        if (window.analogAudio) {
+          window.analogAudio.playAlbumTrack(selectedAlbumId, syncPlayerVisual);
+        }
+      });
+    });
+
+    // 點擊「啟動音樂與唱盤音效」按鈕：播放或暫停目前選中專輯的專屬音樂
+    playRecordBtn.addEventListener("click", () => {
+      if (!window.analogAudio) return;
+      if (window.analogAudio.isAlbumPlaying) {
+        window.analogAudio.stopAlbumTrack(syncPlayerVisual);
+      } else {
+        window.analogAudio.playAlbumTrack(selectedAlbumId, syncPlayerVisual);
+      }
+    });
+
+    // 若使用者在聆聽室頁點擊右上角切換回全站背景音，同步更新唱盤按鈕狀態
+    const navSoundBtn = document.getElementById("soundToggle");
+    if (navSoundBtn) {
+      navSoundBtn.addEventListener("click", () => {
+        if (!window.analogAudio.isAlbumPlaying) {
+          syncPlayerVisual(false);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

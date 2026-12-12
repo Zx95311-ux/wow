@@ -1,0 +1,454 @@
+/* =========================================================
+   黑膠唱片與類比音律 — 全站共用樣式表 (style.css)
+   符合期末網頁創作規範：統一色彩變數、字體、導覽列、RWD 佈局與互動元件
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+
+:root {
+  --bg-dark: #0e0c0a;
+  --bg-surface: #181411;
+  --bg-card: rgba(28, 23, 19, 0.86);
+  --amber: #d97724;
+  --amber-light: #f3a858;
+  --gold: #e5b84b;
+  --cream: #f3ead8;
+  --cream-muted: rgba(243, 234, 216, 0.75);
+  --crimson: #8b261d;
+  --border-subtle: rgba(229, 184, 75, 0.25);
+  --font-serif: 'Noto Serif TC', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nav-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, #241911 0%, var(--bg-dark) 65%);
+}
+
+/* 細微類比顆粒質感疊層 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: radial-gradient(#f3ead8 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* =========================================================
+   共用頂部導覽列 (Primary Navigation)
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 100;
+  background: rgba(14, 12, 10, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-container {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.brand-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, #111, #333, #111, #3a3a3a, #111);
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  animation: spinSlow 8s linear infinite;
+}
+
+.brand-disc::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 1.5px solid var(--cream);
+}
+
+.brand-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--cream-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.nav-links a:hover {
+  color: var(--cream);
+  background: rgba(229, 184, 75, 0.1);
+  border-color: rgba(229, 184, 75, 0.3);
+}
+
+.nav-links a.active {
+  color: #120e0a;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(217, 119, 36, 0.35);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(229, 184, 75, 0.12);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sound-btn:hover {
+  background: rgba(229, 184, 75, 0.24);
+}
+
+.sound-btn.playing {
+  background: var(--amber);
+  color: #120e0a;
+  border-color: var(--amber-light);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  color: var(--cream);
+  font-size: 1.3rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   共用版面容器與標題元件
+   ========================================================= */
+.page-main {
+  padding-top: var(--nav-height);
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(217, 119, 36, 0.18);
+  border: 1px solid rgba(217, 119, 36, 0.45);
+  color: var(--amber-light);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--cream);
+  margin-bottom: 18px;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+}
+
+.hero-title span {
+  color: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.lead-text {
+  font-size: 1.08rem;
+  color: var(--cream-muted);
+  max-width: 68ch;
+  margin-bottom: 28px;
+}
+
+/* 共用按鈕 */
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  color: #120e0a;
+  border: none;
+  box-shadow: 0 8px 24px rgba(217, 119, 36, 0.32);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(217, 119, 36, 0.48);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+  background: rgba(229, 184, 75, 0.14);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   共用卡片網格與圖文佈局 (Grid & Flexbox)
+   ========================================================= */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 28px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px rgba(217, 119, 36, 0.18);
+}
+
+.card-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: rgba(229, 184, 75, 0.45);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.96rem;
+  color: var(--cream-muted);
+  margin-bottom: 18px;
+}
+
+/* 規格比較表格 */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(229, 184, 75, 0.14);
+}
+
+.spec-table th {
+  background: rgba(229, 184, 75, 0.14);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.spec-table td {
+  color: var(--cream-muted);
+}
+
+.spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   共用頁尾與上下頁導覽 (Footer & Page Switcher)
+   ========================================================= */
+.page-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 32px;
+  margin-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.site-footer {
+  background: #080706;
+  border-top: 1px solid var(--border-subtle);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--cream-muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.footer-links a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   跨裝置響應式設計 (RWD Media Queries)
+   ========================================================= */
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(14, 12, 10, 0.97);
+    padding: 16px 24px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+  }
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
